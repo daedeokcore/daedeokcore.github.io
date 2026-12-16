@@ -3,13 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DAEDEOK CORE · 대덕코어</title>
-<meta name="description" content="대덕특구의 과학기술을 기반한 디자인 굿즈 IP 기업. 매일 새로운 과학 이야기를 전해요.">
+<title>대덕코어 DAEDEOK CORE | 오늘의 과학과 과학 굿즈</title>
+<meta name="description" content="대덕특구의 과학기술을 기반한 디자인 굿즈 IP 기업 대덕코어. 원자력, 인공지능, 반도체, 우주 등 세계 과학 소식을 매일 아침 쉬운 이야기로 전해요.">
 <meta property="og:title" content="DAEDEOK CORE · 대덕코어">
 <meta property="og:description" content="매일 새로운 과학 이야기를 전해요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.daedeokcore.com/">
+<meta property="og:image" content="https://www.daedeokcore.com/og/home.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.daedeokcore.com/">
+<link rel="alternate" type="application/rss+xml" title="대덕코어 오늘의 과학" href="/rss.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"대덕코어","alternateName":["DAEDEOK CORE","대덕코어 주식회사"],"url":"https://www.daedeokcore.com/","sameAs":["https://www.instagram.com/daedeockcore/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -1166,7 +1170,7 @@ h1,h2,h3,h4,.ch-head p{word-break:keep-all}
   <div class="wrap hub-b" id="hub">
   <div class="ch-head">
     <div class="ch-no en" aria-hidden="true">04</div>
-    <div><div class="ch-name en"><i></i>KNOWLEDGE · 오늘의 과학</div><h2>매일 아침,<br>산업별 과학 팩트시트</h2><p>각 산업의 핵심 기술을 이끄는 나라와 기관에서 나온 소식을 5분 그림 이야기로 풀어요.</p></div>
+    <div><div class="ch-name en"><i></i>KNOWLEDGE · 오늘의 과학</div><h2>매일 아침,<br>산업별 과학 팩트시트</h2><p>각 산업의 핵심 기술을 이끄는 나라와 기관에서 나온 소식을 5분 그림 이야기로 풀어요.</p><p style="margin-top:10px"><a href="/science/" style="display:inline-flex;align-items:center;min-height:44px;color:var(--node-l);font-weight:700;text-decoration:underline;text-underline-offset:4px">오늘의 과학 모두 보기 →</a></p></div>
   </div>
 
     <div class="filters" id="filters"></div>
@@ -1434,7 +1438,7 @@ function storyCard(x,i,k,day,idx,extra){ const e=s=>String(s==null?'':s).replace
   const src=x.source&&x.source.name?`<p class="src">출처 · ${e(x.source.name)}${x.eventDate?` · ${e(x.eventDate)}`:''}</p>`:'';
   return `<article class="card st" data-ci="${i}" style="--c:${seeds[i][2]}" data-k="${idx}">
    <div class="th"><img src="${storyImg(i,day,k)}" data-i="${i}" data-k="${k}" onerror="artErr(this)" alt="${e(x.field)} 개념 일러스트" loading="lazy"><span class="lab">개념 일러스트</span>${extra?extra.replace('class="org-b','class="org-b ov'):''}</div>
-   <div class="bd">${extra?extra.replace('class="org-b','class="org-b ln'):''}<div class="cat">${e(x.field)}${x.tag?` · ${e(x.tag)}`:''}</div><h3>${e(x.headline)}</h3>${x.stat&&x.stat.value?`<div class="stat"><b>${e(x.stat.value)}</b><span>${e(x.stat.label||'')}</span></div>`:''}<p>${e(x.metaphor)}</p>${src}<button class="go" type="button">이야기 보기 <span aria-hidden="true">↗</span></button></div>
+   <div class="bd">${extra?extra.replace('class="org-b','class="org-b ln'):''}<div class="cat">${e(x.field)}${x.tag?` · ${e(x.tag)}`:''}</div><h3>${day?`<a href="/science/${storyId(day,i)}/" onclick="if(!event.metaKey&&!event.ctrlKey)event.preventDefault()">${e(x.headline)}</a>`:e(x.headline)}</h3>${x.stat&&x.stat.value?`<div class="stat"><b>${e(x.stat.value)}</b><span>${e(x.stat.label||'')}</span></div>`:''}<p>${e(x.metaphor)}</p>${src}<button class="go" type="button">이야기 보기 <span aria-hidden="true">↗</span></button></div>
   </article>`; }
 function hubFeature(){const c=document.getElementById('cards'),f=document.getElementById('hubFeat');f.innerHTML='';const k=c.firstElementChild;if(k){k.classList.add('feat');f.appendChild(k);}}
 const colorOf=c=>(seeds.find(s=>s[0]===c)||[,,'#2f8bff'])[2];
@@ -1683,7 +1687,9 @@ function show(x,did){ did=did||(days[curDay]||{}).id; const i=idxOf(x.field), u=
       ${x.fun?`<dt>엉뚱한 한 줄</dt><dd>${esc(x.fun)}</dd>`:''}
     </dl>
     <p class="fs-src"><span class="fs-id">${did?esc(fmtFull(did))+" · ":""}${storyId(did,i)?"기사 ID "+storyId(did,i):""}</span>출처: ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.source.name||u)}</a>`:esc((x.source&&x.source.name)||'')}${x.eventDate?` · ${esc(x.eventDate)}`:''}</p>
+    ${did?`<p style="display:flex;flex-wrap:wrap;gap:10px;padding:0 0 22px;margin:14px 22px 0"><button type="button" class="fs-share" style="font:inherit;font-weight:700;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#8fd8ff;color:#071026;cursor:pointer">이 이야기 공유하기</button><a href="/science/${storyId(did,i)}/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid currentColor">새 페이지로 보기</a></p>`:''}
   </div>`;
+  const shb=modal.querySelector('.fs-share'); if(shb) shb.onclick=async()=>{const url='https://www.daedeokcore.com/science/'+storyId(did,i)+'/'; if(navigator.share){navigator.share({title:x.headline,url}).catch(()=>{});return;} try{await navigator.clipboard.writeText(url);shb.textContent='주소를 복사했어요';}catch(e){prompt('이 주소를 복사하세요',url);} };
   modal.hidden=false; document.body.style.overflow='hidden'; const lastFocus=document.activeElement; setTimeout(()=>modal.querySelector('.fs-x').focus(),30);
   const close=()=>{modal.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();};
   modal.querySelector('.fs-x').onclick=close; modal.onclick=e=>{if(e.target===modal)close();};

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI는 어느 &#x27;생각 길&#x27;로 답을 골랐을까? 길을 추적했어요 | 오늘의 과학 · 대덕코어</title>
+<meta name="description" content="미로 같은 AI 머릿속에서 정답까지 실제로 걸어간 &#x27;발자국 길&#x27;만 골라내는 탐정이에요. 한국 카이스트(KAIST) 최재식 교수팀이 AI가 결정을 내릴 때 실제로 쓰는 핵심 계산 경로를 찾는 방법 &#x27;인과 경로 추적(CPT)&#x27;을 12월 8일 발표했어요. 여러 언어 모델과…">
+<link rel="canonical" href="https://www.daedeokcore.com/science/20261209-02/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="대덕코어 · 오늘의 과학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI는 어느 &#x27;생각 길&#x27;로 답을 골랐을까? 길을 추적했어요">
+<meta property="og:description" content="미로 같은 AI 머릿속에서 정답까지 실제로 걸어간 &#x27;발자국 길&#x27;만 골라내는 탐정이에요. 한국 카이스트(KAIST) 최재식 교수팀이 AI가 결정을 내릴 때 실제로 쓰는 핵심 계산 경로를 찾는 방법 &#x27;인과 경로 추적(CPT)&#x27;을 12월 8일 발표했어요. 여러 언어 모델과…">
+<meta property="og:url" content="https://www.daedeokcore.com/science/20261209-02/">
+<meta property="og:image" content="https://www.daedeokcore.com/og/field-1.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b18">
+<meta property="article:published_time" content="2026-12-09T05:50:40+09:00">
+<link rel="alternate" type="application/rss+xml" title="대덕코어 오늘의 과학" href="/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/science.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI는 어느 '생각 길'로 답을 골랐을까? 길을 추적했어요","description":"미로 같은 AI 머릿속에서 정답까지 실제로 걸어간 '발자국 길'만 골라내는 탐정이에요.","image":["https://www.daedeokcore.com/og/field-1.jpg"],"datePublished":"2026-12-09T05:50:40+09:00","inLanguage":"ko","articleSection":"인공지능","mainEntityOfPage":"https://www.daedeokcore.com/science/20261209-02/","author":{"@type":"Organization","name":"대덕코어","url":"https://www.daedeokcore.com/","sameAs":["https://www.instagram.com/daedeockcore/"]},"publisher":{"@type":"Organization","name":"대덕코어","url":"https://www.daedeokcore.com/","sameAs":["https://www.instagram.com/daedeockcore/"]},"citation":"https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=70990"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"오늘의 과학","item":"https://www.daedeokcore.com/science/"},{"@type":"ListItem","position":2,"name":"인공지능","item":"https://www.daedeokcore.com/science/ai/"},{"@type":"ListItem","position":3,"name":"AI는 어느 '생각 길'로 답을 골랐을까? 길을 추적했어요","item":"https://www.daedeokcore.com/science/20261209-02/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="logo" href="/"><i></i>DAEDEOK CORE</a><a class="all" href="/science/">오늘의 과학</a></div></header>
+<main class="w">
+<article style="--c:#3fe6f0">
+<p class="crumb"><a href="/science/">오늘의 과학</a> › <a href="/science/ai/">인공지능</a></p>
+<h1>AI는 어느 &#x27;생각 길&#x27;로 답을 골랐을까? 길을 추적했어요</h1>
+<p class="meta"><a href="/science/2026-12-09/"><time datetime="2026-12-09T05:50:40+09:00">2026년 12월 9일</time></a><span>🇰🇷 한국 · KAIST</span></p>
+<figure><img src="/assets/field/1.webp" alt="AI는 어느 &#x27;생각 길&#x27;로 답을 골랐을까? 길을 추적했어요 — 개념 일러스트" width="960" height="720" fetchpriority="high"><figcaption>이해를 돕기 위한 개념 일러스트예요. 실제 사진이 아니에요.</figcaption></figure>
+<p class="lead">미로 같은 AI 머릿속에서 정답까지 실제로 걸어간 &#x27;발자국 길&#x27;만 골라내는 탐정이에요.</p>
+<p class="stat"><b>98.1%</b><span>핵심 경로만 남겨도 원래 답을 재현한 비율(언어 모델 평균)</span></p><h2>무슨 일이 있었나요?</h2><p>한국 카이스트(KAIST) 최재식 교수팀이 AI가 결정을 내릴 때 실제로 쓰는 핵심 계산 경로를 찾는 방법 &#x27;인과 경로 추적(CPT)&#x27;을 12월 8일 발표했어요. 여러 언어 모델과 이미지 인식 모델에서 핵심 경로만 남겼더니, 원래 결정을 언어 모델은 평균 98.1%, 이미지 모델은 평균 96.4% 재현했대요. 결과는 인공지능 학회 뉴립스(NeurIPS) 2026에서 발표돼요.</p><h2>쉽게 말하면</h2><p>집에서 학교까지 가는 길이 여러 갈래라고 해 봐요. 한 길이 막혀도 다른 길로 돌아가니 &#x27;어느 길로 왔는지&#x27; 알기 어렵죠. 연구팀은 두 가지를 시험했어요. 그 길을 바꾸면 답이 바뀌는지, 그리고 그 길만 남겨도 같은 답이 나오는지요. 두 시험을 다 통과한 길이 진짜 핵심 경로예요.</p><h2>왜 중요할까요?</h2><p>AI가 틀렸을 때 어디가 문제인지 알면 그 부분만 고칠 수 있어요. 보도자료는 이 숫자들이 &#x27;예측 정확도가 아니라&#x27; 핵심 경로만으로 원래 결정을 얼마나 비슷하게 재현하는지를 나타낸다고 밝혔어요. 이미지 모델에서 &#x27;개&#x27;나 &#x27;새&#x27;에 관련된 경로를 끄면 그 종류의 인식 정확도만 골라서 떨어졌대요.</p><h2>앞으로의 연구와 남은 확인</h2><p>최재식 교수는 &#x27;최신 AI 모델의 오류 원인을 찾아 고치는 연구로 넓힐 것으로 기대한다&#x27;고 밝혔어요. 보도자료는 기존 방법보다 낫다고 했지만 기존 방법의 숫자는 적혀 있지 않아요. 어떤 모델과 데이터로 시험했는지는 논문을 봐야 알 수 있어요.</p><h2>엉뚱하고 재미있는 한 줄</h2><p>AI에게도 &#x27;왜 그렇게 생각했어?&#x27;라고 물어볼 날이 가까워지고 있어요.</p>
+<p class="src">원문 출처: <a href="https://news.kaist.ac.kr/newsen/html/news/?mode=V&amp;mng_no=70990" target="_blank" rel="noopener">KAIST News</a> · 2026-12-08<br>기사 ID 20261209-02</p>
+<div class="share"><button type="button" data-share data-title="AI는 어느 &#x27;생각 길&#x27;로 답을 골랐을까? 길을 추적했어요">공유하기</button><button type="button" data-copy>주소 복사</button></div>
+</article>
+<section><h2 class="sec">인공지능 이야기 더 보기</h2><div class="grid"><a class="card" href="/science/20261208-02/" style="--c:#3fe6f0"><img src="/assets/field/1.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>인공지능 · 12월 8일</small><h3>우리 은하를 별 하나하나까지, AI가 도운 슈퍼컴 시뮬레이션</h3><b class="num">5.4조 개</b></span></a><a class="card" href="/science/20261207-02/" style="--c:#3fe6f0"><img src="/assets/field/1.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>인공지능 · 12월 7일</small><h3>병원 기록을 읽는 작은 AI, 계산 실력이 늘었대요</h3><b class="num">56%</b></span></a><a class="card" href="/science/20261206-02/" style="--c:#3fe6f0"><img src="/assets/field/1.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>인공지능 · 12월 6일</small><h3>풀이 없이 정답만 보고 &#x27;생각하는 법&#x27;을 배운 AI</h3><b class="num">29% → 3% 이하</b></span></a></div></section>
+<section><h2 class="sec">12월 9일의 다른 과학 이야기</h2><div class="grid"><a class="card" href="/science/20261209-01/" style="--c:#58b6ff"><img src="/assets/field/0.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>원자력</small><h3>핵시설 점검에 나선 로봇 개, 드럼통과 봉인을 찾아요</h3><b class="num">55갤런</b></span></a><a class="card" href="/science/20261209-03/" style="--c:#ffb52e"><img src="/assets/field/2.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>반도체</small><h3>GPU 4만 개를 한 팀으로! 슈퍼컴 &#x27;연결 찾기&#x27; 세계 1위</h3><b class="num">17.6조 개</b></span></a><a class="card" href="/science/20261209-04/" style="--c:#d65cff"><img src="/assets/field/3.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>로봇</small><h3>다른 행성에서 가장 멀리 달린 차, 퍼서비어런스</h3><b class="num">45.22km</b></span></a><a class="card" href="/science/20261209-05/" style="--c:#8f90ff"><img src="/assets/field/4.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>우주</small><h3>새 우주 망원경 &#x27;로먼&#x27;, 첫 사진 7장을 보냈어요</h3><b class="num">7장</b></span></a><a class="card" href="/science/20261209-06/" style="--c:#e9eef5"><img src="/assets/field/5.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>넥스트</small><h3>인터넷 신호와 같은 길로 달린 &#x27;양자 쌍둥이 빛&#x27;</h3><b class="num">30마일+</b></span></a><a class="card" href="/science/20261209-07/" style="--c:#3fc0ff"><img src="/assets/field/6.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>바다</small><h3>편식쟁이 펭귄과 뭐든 잘 먹는 펭귄, 누가 잘 버틸까?</h3><b class="num">10km</b></span></a><a class="card" href="/science/20261209-08/" style="--c:#2fe080"><img src="/assets/field/7.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>도시</small><h3>실리콘 배터리의 &#x27;갈라짐&#x27;을 막는 숨은 화학 단계</h3><b class="num">수백 번</b></span></a><a class="card" href="/science/20261209-09/" style="--c:#ff8fbf"><img src="/assets/field/8.webp" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>바이오헬스</small><h3>뇌 속 &#x27;세타파&#x27;가 생각의 순서를 정리하는 지휘자?</h3><b class="num">4~10Hz</b></span></a></div></section>
+<nav class="chips" aria-label="분야별로 보기"><a href="/science/nuclear/" style="--c:#58b6ff"><i></i>원자력</a><a href="/science/ai/" aria-current=page style="--c:#3fe6f0"><i></i>인공지능</a><a href="/science/semiconductor/" style="--c:#ffb52e"><i></i>반도체</a><a href="/science/robot/" style="--c:#d65cff"><i></i>로봇</a><a href="/science/space/" style="--c:#8f90ff"><i></i>우주</a><a href="/science/next/" style="--c:#e9eef5"><i></i>넥스트</a><a href="/science/ocean/" style="--c:#3fc0ff"><i></i>바다</a><a href="/science/city/" style="--c:#2fe080"><i></i>도시</a><a href="/science/bio/" style="--c:#ff8fbf"><i></i>바이오헬스</a></nav>
+</main>
+<footer><div class="w"><p><b>대덕코어</b> · 어려운 과학을 손에 쥘 수 있는 이야기로</p><p><a href="/">대덕코어 소개</a> · <a href="/science/">오늘의 과학 모아보기</a> · <a href="https://www.instagram.com/daedeockcore/" target="_blank" rel="noopener">인스타그램</a> · <a href="/rss.xml">RSS</a></p><p>© 2026 대덕코어 주식회사. 무단 복제와 상업적 이용을 금합니다.</p></div></footer>
+<script src="/assets/science.js" defer></script>
+</body>
+</html>
