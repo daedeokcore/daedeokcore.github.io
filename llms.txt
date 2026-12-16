@@ -1,0 +1,36 @@
+# 대덕코어 (DAEDEOK CORE)
+
+> 대덕코어(DAEDEOK CORE)는 대덕특구의 과학기술을 기반한 디자인 굿즈 IP 기업이에요. 어려운 과학을 손에 쥘 수 있는 이야기와 물건으로 옮겨요. 정식 상호는 대덕코어 주식회사예요.
+
+## 코어봇(COREBOT)은 무엇인가요?
+대덕코어의 로봇 캐릭터예요. 가슴에 원자로의 노심을 본뜬 빛나는 코어가 있고, 원자력, 인공지능, 반도체, 로봇, 우주, 넥스트, 바다, 도시, 바이오헬스, 전력망까지 산업마다 노심 색이 달라요. 한국저작권위원회에 저작권이 등록되어 있어요(제C-2026-049802호).
+
+## 오늘의 과학은 무엇인가요?
+세계 연구기관과 기업의 과학 소식 9개를 매일 아침 쉬운 비유와 그림으로 풀어 쓰는 무료 읽을거리예요. 원자력, 인공지능, 반도체, 로봇, 우주, 넥스트, 바다, 도시, 바이오헬스를 다뤄요.
+
+## 기사 내용은 무엇을 근거로 하나요?
+기사마다 원문 출처를 링크로 실어요. 확인된 사실, 기관이나 회사의 주장, 아직 검증되지 않은 가설을 구분해서 쓰고, 더 확인이 필요한 점도 함께 적어요.
+
+## 기사에 나오는 그림은 실제 사진인가요?
+아니에요. 이해를 돕기 위한 개념 일러스트예요.
+
+## 협업은 어떻게 문의하나요?
+인스타그램 @daedeockcore로 연락해 주세요. 연구기관, 기업, 교육기관과 과학 콘텐츠, 캐릭터 IP, 브랜드 굿즈를 함께 만들어요.
+
+## 주요 페이지
+- [대덕코어 첫 화면](https://www.daedeokcore.com/)
+- [회사 소개와 묻고 답하기](https://www.daedeokcore.com/about/)
+- [오늘의 과학: 최신 기사](https://www.daedeokcore.com/science/)
+- [RSS: 최근 기사 목록](https://www.daedeokcore.com/rss.xml)
+- [전체 기사 주소](https://www.daedeokcore.com/sitemap.xml)
+
+## 분야별 기사
+- [원자력](https://www.daedeokcore.com/science/nuclear/)
+- [인공지능](https://www.daedeokcore.com/science/ai/)
+- [반도체](https://www.daedeokcore.com/science/semiconductor/)
+- [로봇](https://www.daedeokcore.com/science/robot/)
+- [우주](https://www.daedeokcore.com/science/space/)
+- [넥스트](https://www.daedeokcore.com/science/next/)
+- [바다](https://www.daedeokcore.com/science/ocean/)
+- [도시](https://www.daedeokcore.com/science/city/)
+- [바이오헬스](https://www.daedeokcore.com/science/bio/)

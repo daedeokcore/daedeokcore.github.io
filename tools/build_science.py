@@ -87,7 +87,7 @@ def page(path, title, desc, img, body, ld=None, kind='website', extra=''):
 <main class="w">
 {body}
 </main>
-<footer><div class="w"><p><b>대덕코어</b> · 어려운 과학을 손에 쥘 수 있는 이야기로</p><p><a href="/">대덕코어 소개</a> · <a href="/science/">오늘의 과학 모아보기</a> · <a href="https://www.instagram.com/daedeockcore/" target="_blank" rel="noopener">인스타그램</a> · <a href="/rss.xml">RSS</a></p><p>© 2026 대덕코어 주식회사. 무단 복제와 상업적 이용을 금합니다.</p></div></footer>
+<footer><div class="w"><p><b>대덕코어</b> · 어려운 과학을 손에 쥘 수 있는 이야기로</p><p><a href="/about/">대덕코어 소개</a> · <a href="/science/">오늘의 과학 모아보기</a> · <a href="https://www.instagram.com/daedeockcore/" target="_blank" rel="noopener">인스타그램</a> · <a href="/rss.xml">RSS</a></p><p>© 2026 대덕코어 주식회사. 무단 복제와 상업적 이용을 금합니다.</p></div></footer>
 <script src="/assets/science.js" defer></script>
 </body>
 </html>
@@ -145,8 +145,18 @@ L = sorted((a for a in A if a['day'] == days[0]), key=lambda a: a['i'])
 old = ''.join(f'<li><a href="/science/{d}/">{kd(d, True)}</a></li>' for d in days)
 page('/science/', '오늘의 과학 | 매일 아침, 쉽게 읽는 세계 과학 소식 · 대덕코어', '원자력, 인공지능, 반도체, 로봇, 우주, 바다, 바이오까지. 세계 연구기관의 과학 소식 9개를 매일 아침 쉬운 이야기와 그림으로 만나요. 원문 출처도 함께 실어요.', L[0]['og'],
      f'<h1>오늘의 과학</h1><p class="sub">세계 연구기관의 소식 9개를 매일 아침 쉬운 이야기로 풀어요.</p>{chips()}<h2 class="sec">{kd(days[0])}의 이야기</h2><div class="grid">{"".join(card(a, False) for a in L)}</div><h2 class="sec">최근 이야기</h2><div class="grid">{"".join(card(a) for a in [x for x in A if x["day"] != days[0]][:12])}</div><h2 class="sec">날짜로 찾기</h2><ul class="dates">{old}</ul>')
+# 대덕코어 소개(묻고 답하기) · AI용 안내 (내용이 매일 바뀌지 않음)
+QA = [('대덕코어는 어떤 회사인가요?','대덕코어(DAEDEOK CORE)는 대덕특구의 과학기술을 기반한 디자인 굿즈 IP 기업이에요. 어려운 과학을 손에 쥘 수 있는 이야기와 물건으로 옮겨요. 정식 상호는 대덕코어 주식회사예요.'),
+ ('코어봇(COREBOT)은 무엇인가요?','대덕코어의 로봇 캐릭터예요. 가슴에 원자로의 노심을 본뜬 빛나는 코어가 있고, 원자력, 인공지능, 반도체, 로봇, 우주, 넥스트, 바다, 도시, 바이오헬스, 전력망까지 산업마다 노심 색이 달라요. 한국저작권위원회에 저작권이 등록되어 있어요(제C-2026-049802호).'),
+ ('오늘의 과학은 무엇인가요?','세계 연구기관과 기업의 과학 소식 9개를 매일 아침 쉬운 비유와 그림으로 풀어 쓰는 무료 읽을거리예요. 원자력, 인공지능, 반도체, 로봇, 우주, 넥스트, 바다, 도시, 바이오헬스를 다뤄요.'),
+ ('기사 내용은 무엇을 근거로 하나요?','기사마다 원문 출처를 링크로 실어요. 확인된 사실, 기관이나 회사의 주장, 아직 검증되지 않은 가설을 구분해서 쓰고, 더 확인이 필요한 점도 함께 적어요.'),
+ ('기사에 나오는 그림은 실제 사진인가요?','아니에요. 이해를 돕기 위한 개념 일러스트예요.'),
+ ('협업은 어떻게 문의하나요?','인스타그램 @daedeockcore로 연락해 주세요. 연구기관, 기업, 교육기관과 과학 콘텐츠, 캐릭터 IP, 브랜드 굿즈를 함께 만들어요.')]
+page('/about/', '대덕코어는 어떤 회사인가요? | 대덕코어 DAEDEOK CORE', QA[0][1], 'og/home.jpg', '<article><h1>대덕코어를 소개해요</h1>' + ''.join(f'<h2>{e(q)}</h2><p>{e(t)}</p>' for q, t in QA) + '<p class="src"><a href="/science/">오늘의 과학 읽으러 가기</a></p></article>',
+     [dict({'@context':'https://schema.org'}, **ORG, alternateName=['DAEDEOK CORE','대덕코어 주식회사'], description=QA[0][1]), {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':t}} for q, t in QA]}])
+put('llms.txt', '# 대덕코어 (DAEDEOK CORE)\n\n> ' + QA[0][1] + '\n\n' + '\n\n'.join(f'## {q}\n{t}' for q, t in QA[1:]) + f'\n\n## 주요 페이지\n- [대덕코어 첫 화면]({SITE}/)\n- [회사 소개와 묻고 답하기]({SITE}/about/)\n- [오늘의 과학: 최신 기사]({SITE}/science/)\n- [RSS: 최근 기사 목록]({SITE}/rss.xml)\n- [전체 기사 주소]({SITE}/sitemap.xml)\n\n## 분야별 기사\n' + ''.join(f'- [{n}]({SITE}/science/{g}/)\n' for n, g, _ in F))
 # 사이트맵 · RSS · robots
-U = [('/', days[0]), ('/science/', days[0])] + [(f'/science/{f[1]}/', next(a['day'] for a in A if a['i'] == i)) for i, f in enumerate(F) if any(a['i'] == i for a in A)] + [(f'/science/{d}/', d) for d in days] + [(a['url'], a['day']) for a in A]
+U = [('/', days[0]), ('/science/', days[0]), ('/about/', '2026-12-16')] + [(f'/science/{f[1]}/', next(a['day'] for a in A if a['i'] == i)) for i, f in enumerate(F) if any(a['i'] == i for a in A)] + [(f'/science/{d}/', d) for d in days] + [(a['url'], a['day']) for a in A]
 put('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in U) + '</urlset>\n')
 put('rss.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>대덕코어 · 오늘의 과학</title>\n<link>{SITE}/science/</link>\n<atom:link href="{SITE}/rss.xml" rel="self" type="application/rss+xml"/>\n<description>매일 아침, 쉽게 읽는 세계 과학 소식</description>\n<language>ko</language>\n<lastBuildDate>{format_datetime(max(a["pub"] for a in A))}</lastBuildDate>\n' + ''.join(f'<item><title>{e(a["headline"])}</title><link>{SITE}{a["url"]}</link><guid>{SITE}{a["url"]}</guid><category>{e(a["field"])}</category><pubDate>{format_datetime(a["pub"])}</pubDate><description>{e(cut((a.get("metaphor") or "")+" "+(a.get("what") or ""), 300))}</description></item>\n' for a in A[:45]) + '</channel></rss>\n')
 put('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
