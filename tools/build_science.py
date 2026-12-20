@@ -140,11 +140,42 @@ for i, (n, slug, c) in enumerate(F):
     if not L: continue
     t = f'{n} 과학 이야기'
     page(f'/science/{slug}/', f'{t} 모아보기 | 오늘의 과학 · 대덕코어', cut(f'{n}{"("+FD[n]+")" if n in FD else ""} 분야의 세계 과학 소식을 쉬운 이야기로 풀었어요. ' + ' · '.join(a['headline'] for a in L[:3]), 150), L[0]['og'], f'<p class="crumb"><a href="/science/">오늘의 과학</a></p><h1>{t}</h1><p class="sub">{e(FD.get(n, ""))}{" 소식을 " if n in FD else ""}원문 출처와 함께 쉬운 이야기로 풀었어요. 지금까지 {len(L)}개예요.</p>{chips(n)}<div class="grid">{"".join(card(a, True, "h2") for a in L)}</div>', [crumb(('오늘의 과학','/science/'),(n,f'/science/{slug}/'))])
+# 특별편 (data/special/*.json): 영상이 있는 특별 기사. 없으면 아무것도 바뀌지 않는다.
+SP = []
+for p in sorted(glob.glob('data/special/*.json')):
+    x = json.load(open(p, encoding='utf8'))
+    if not x.get('headline') or not x.get('id'): continue
+    x['pub'] = datetime.datetime.fromisoformat(x['published']); x['url'] = f"/science/{x['id']}/"
+    x['c'] = F[IDX[x['field']]][2] if x.get('field') in IDX else '#ffd27a'
+    SP.append(x)
+SP.sort(key=lambda x: x['pub'], reverse=True)
+def spcard(x):
+    st = f'<b class="num">{e(x["stat"]["value"])}</b>' if (x.get('stat') or {}).get('value') else ''
+    return (f'<a class="card" href="{x["url"]}" style="--c:{x["c"]}"><img src="/{x["card"]}" alt="" width="960" height="720" loading="lazy"><span class="cb"><small>특별편 · 영상 · {kd(x["pub"].date().isoformat())}</small><h3>{e(x["headline"])}</h3>{st}</span></a>')
+for x in SP:
+    sec = ''.join(f'<h2>{e(h)}</h2><p>{e(t)}</p>' for h, t in x.get('sections') or [])
+    st = f'<p class="stat"><b>{e(x["stat"]["value"])}</b><span>{e(x["stat"].get("label"))}</span></p>' if (x.get('stat') or {}).get('value') else ''
+    srcs = ' · '.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in x.get('sources') or [] if re.match(r'https?://', u))
+    vid = f'<figure><video src="/{x["video"]}" poster="/{x["poster"]}" controls playsinline preload="metadata" style="width:100%;max-width:420px;display:block;margin:0 auto;aspect-ratio:9/16;border-radius:20px;background:#0c1330"></video><figcaption>대덕코어가 만든 25초 영상이에요. 그림은 이해를 돕기 위한 일러스트예요.</figcaption></figure>' if x.get('video') else ''
+    body = f'''<article style="--c:{x["c"]}">
+<p class="crumb"><a href="/science/">오늘의 과학</a> › 특별편</p>
+<h1>{e(x["headline"])}</h1>
+<p class="meta"><time datetime="{x["pub"].isoformat()}">{kd(x["pub"].date().isoformat(), True)}</time><span>특별편 · 영상</span></p>
+{vid}
+<p class="lead">{e(x.get("metaphor"))}</p>
+{st}{sec}
+<p class="src">자료: {srcs}<br>{e(x.get("note"))}</p>
+{share(x["headline"])}
+</article>
+{chips()}'''
+    page(x['url'], f'{x["headline"]} | 오늘의 과학 · 대덕코어', cut(x.get('metaphor'), 150), x['og'], body,
+         [{'@context':'https://schema.org','@type':'Article','headline':cut(x['headline'],110),'description':cut(x.get('metaphor'),200),'image':[f'{SITE}/{x["og"]}'],'datePublished':x['pub'].isoformat(),'inLanguage':'ko','mainEntityOfPage':SITE+x['url'],'author':ORG,'publisher':ORG},
+          crumb(('오늘의 과학','/science/'),(x['headline'],x['url']))], 'article', f'<meta property="article:published_time" content="{x["pub"].isoformat()}">\n')
 # 모아보기
 L = sorted((a for a in A if a['day'] == days[0]), key=lambda a: a['i'])
 old = ''.join(f'<li><a href="/science/{d}/">{kd(d, True)}</a></li>' for d in days)
 page('/science/', '오늘의 과학 | 매일 아침, 쉽게 읽는 세계 과학 소식 · 대덕코어', '원자력, 인공지능, 반도체, 로봇, 우주, 바다, 바이오까지. 세계 연구기관의 과학 소식 9개를 매일 아침 쉬운 이야기와 그림으로 만나요. 원문 출처도 함께 실어요.', L[0]['og'],
-     f'<h1>오늘의 과학</h1><p class="sub">세계 연구기관의 소식 9개를 매일 아침 쉬운 이야기로 풀어요.</p>{chips()}<h2 class="sec">{kd(days[0])}의 이야기</h2><div class="grid">{"".join(card(a, False) for a in L)}</div><h2 class="sec">최근 이야기</h2><div class="grid">{"".join(card(a) for a in [x for x in A if x["day"] != days[0]][:12])}</div><h2 class="sec">날짜로 찾기</h2><ul class="dates">{old}</ul>')
+     f'<h1>오늘의 과학</h1><p class="sub">세계 연구기관의 소식 9개를 매일 아침 쉬운 이야기로 풀어요.</p>{chips()}{('<h2 class="sec">특별편</h2><div class="grid">' + ''.join(spcard(x) for x in SP[:3]) + '</div>') if SP else ''}<h2 class="sec">{kd(days[0])}의 이야기</h2><div class="grid">{"".join(card(a, False) for a in L)}</div><h2 class="sec">최근 이야기</h2><div class="grid">{"".join(card(a) for a in [x for x in A if x["day"] != days[0]][:12])}</div><h2 class="sec">날짜로 찾기</h2><ul class="dates">{old}</ul>')
 # 대덕코어 소개(묻고 답하기) · AI용 안내 (내용이 매일 바뀌지 않음)
 QA = [('대덕코어는 어떤 회사인가요?','대덕코어(DAEDEOK CORE)는 대덕특구의 과학기술을 기반한 디자인 굿즈 IP 기업이에요. 어려운 과학을 손에 쥘 수 있는 이야기와 물건으로 옮겨요. 정식 상호는 대덕코어 주식회사예요.'),
  ('코어봇(COREBOT)은 무엇인가요?','대덕코어의 로봇 캐릭터예요. 가슴에 원자로의 노심을 본뜬 빛나는 코어가 있고, 원자력, 인공지능, 반도체, 로봇, 우주, 넥스트, 바다, 도시, 바이오헬스, 전력망까지 산업마다 노심 색이 달라요. 한국저작권위원회에 저작권이 등록되어 있어요(제C-2026-049802호).'),
@@ -156,7 +187,7 @@ page('/about/', '대덕코어는 어떤 회사인가요? | 대덕코어 DAEDEOK 
      [dict({'@context':'https://schema.org'}, **ORG, alternateName=['DAEDEOK CORE','대덕코어 주식회사'], description=QA[0][1]), {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':t}} for q, t in QA]}])
 put('llms.txt', '# 대덕코어 (DAEDEOK CORE)\n\n> ' + QA[0][1] + '\n\n' + '\n\n'.join(f'## {q}\n{t}' for q, t in QA[1:]) + f'\n\n## 주요 페이지\n- [대덕코어 첫 화면]({SITE}/)\n- [회사 소개와 묻고 답하기]({SITE}/about/)\n- [오늘의 과학: 최신 기사]({SITE}/science/)\n- [RSS: 최근 기사 목록]({SITE}/rss.xml)\n- [전체 기사 주소]({SITE}/sitemap.xml)\n\n## 분야별 기사\n' + ''.join(f'- [{n}]({SITE}/science/{g}/)\n' for n, g, _ in F))
 # 사이트맵 · RSS · robots
-U = [('/', days[0]), ('/science/', days[0]), ('/about/', '2026-12-16')] + [(f'/science/{f[1]}/', next(a['day'] for a in A if a['i'] == i)) for i, f in enumerate(F) if any(a['i'] == i for a in A)] + [(f'/science/{d}/', d) for d in days] + [(a['url'], a['day']) for a in A]
+U = [('/', days[0]), ('/science/', days[0]), ('/about/', '2026-12-16')] + [(f'/science/{f[1]}/', next(a['day'] for a in A if a['i'] == i)) for i, f in enumerate(F) if any(a['i'] == i for a in A)] + [(f'/science/{d}/', d) for d in days] + [(a['url'], a['day']) for a in A] + [(x['url'], x['pub'].date().isoformat()) for x in SP]
 put('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in U) + '</urlset>\n')
 put('rss.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>대덕코어 · 오늘의 과학</title>\n<link>{SITE}/science/</link>\n<atom:link href="{SITE}/rss.xml" rel="self" type="application/rss+xml"/>\n<description>매일 아침, 쉽게 읽는 세계 과학 소식</description>\n<language>ko</language>\n<lastBuildDate>{format_datetime(max(a["pub"] for a in A))}</lastBuildDate>\n' + ''.join(f'<item><title>{e(a["headline"])}</title><link>{SITE}{a["url"]}</link><guid>{SITE}{a["url"]}</guid><category>{e(a["field"])}</category><pubDate>{format_datetime(a["pub"])}</pubDate><description>{e(cut((a.get("metaphor") or "")+" "+(a.get("what") or ""), 300))}</description></item>\n' for a in A[:45]) + '</channel></rss>\n')
 put('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
